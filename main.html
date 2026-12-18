@@ -1,13 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Ken-JN — Links</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --bg: #0f1115;
+            --card: #181b22;
+            --border: #2a2f3a;
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --accent: #60a5fa;
+        }
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f8fafc;
+                --card: #ffffff;
+                --border: #e2e8f0;
+                --text: #0f172a;
+                --muted: #64748b;
+                --accent: #2563eb;
+            }
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+        main {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+        h1 {
+            margin: 0 0 6px;
+            font-size: 1.5rem;
+        }
+        p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        h2 {
+            margin: 24px 0 10px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--muted);
+        }
+        ul.links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 10px;
+        }
+        ul.links a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+        ul.links a:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+        ul.links span.handle {
+            color: var(--muted);
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+        ul.games {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--muted);
+            font-size: 0.92rem;
+            display: grid;
+            gap: 6px;
+        }
+        .back {
+            display: inline-block;
+            margin-top: 22px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+        .back:hover {
+            color: var(--accent);
+        }
+    </style>
 </head>
 <body>
-    <h1>
-        Hello World.
-    </h1>
+    <main>
+        <h1>Ken-JN</h1>
+        <p>Tautan profil &amp; karya game.</p>
+
+        <ul class="links">
+            <li>
+                <a href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">
+                    <span>itch.io</span>
+                    <span class="handle">knzz17.itch.io &rarr;</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com/Ken-JN" target="_blank" rel="noopener noreferrer">
+                    <span>GitHub</span>
+                    <span class="handle">github.com/Ken-JN &rarr;</span>
+                </a>
+            </li>
+        </ul>
+
+        <h2>Game di itch.io</h2>
+        <ul class="games">
+            <li>Drop &amp; Hop</li>
+            <li>Khayal Knight</li>
+            <li>PERIKRONE (bersama Rexd4dev)</li>
+            <li>Who's Callling? (bersama Rexd4dev)</li>
+            <li>LoopDown</li>
+        </ul>
+
+        <a class="back" href="index.html">&larr; Kembali ke HTML polos</a>
+    </main>
 </body>
 </html>

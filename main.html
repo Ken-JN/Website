@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ken-JN — Links</title>
+    <title>Ken-JN — My Projects</title>
     <style>
         :root {
             color-scheme: light dark;
-            --bg: #0f1115;
-            --card: #181b22;
-            --border: #2a2f3a;
+            --bg: #0b0d12;
+            --surface: #14171f;
+            --border: #232836;
             --text: #f3f4f6;
             --muted: #9ca3af;
             --accent: #60a5fa;
@@ -17,7 +17,7 @@
         @media (prefers-color-scheme: light) {
             :root {
                 --bg: #f8fafc;
-                --card: #ffffff;
+                --surface: #ffffff;
                 --border: #e2e8f0;
                 --text: #0f172a;
                 --muted: #64748b;
@@ -29,116 +29,177 @@
         }
         body {
             margin: 0;
-            min-height: 100vh;
             font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
             background: var(--bg);
             color: var(--text);
-            display: grid;
-            place-items: center;
-            padding: 24px;
+            line-height: 1.5;
+            padding: 40px 20px 64px;
         }
-        main {
-            width: 100%;
-            max-width: 460px;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px;
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
         }
-        h1 {
-            margin: 0 0 6px;
-            font-size: 1.5rem;
-        }
-        p {
-            margin: 0 0 20px;
-            color: var(--muted);
-            font-size: 0.95rem;
-        }
-        h2 {
-            margin: 24px 0 10px;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-        }
-        ul.links {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            gap: 10px;
-        }
-        ul.links a {
+        header {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
-            align-items: center;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text);
-            text-decoration: none;
-            font-weight: 500;
-            transition: border-color 0.15s, transform 0.15s;
-        }
-        ul.links a:hover {
-            border-color: var(--accent);
-            transform: translateY(-1px);
-        }
-        ul.links span.handle {
-            color: var(--muted);
-            font-size: 0.875rem;
-            font-weight: 400;
-        }
-        ul.games {
-            margin: 0;
-            padding-left: 18px;
-            color: var(--muted);
-            font-size: 0.92rem;
-            display: grid;
-            gap: 6px;
+            align-items: flex-end;
+            gap: 16px;
+            padding-bottom: 24px;
+            margin-bottom: 28px;
+            border-bottom: 1px solid var(--border);
         }
         .back {
             display: inline-block;
-            margin-top: 22px;
-            color: var(--muted);
+            margin-bottom: 8px;
             font-size: 0.85rem;
+            color: var(--muted);
             text-decoration: none;
         }
         .back:hover {
             color: var(--accent);
         }
+        h1 {
+            margin: 0;
+            font-size: 1.75rem;
+            letter-spacing: -0.02em;
+        }
+        .subtitle {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+        .nav-links a {
+            padding: 8px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+        .nav-links a:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.15s, transform 0.15s;
+        }
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        .card img {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+            background: #1a1e29;
+        }
+        .card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .card-title {
+            margin: 0 0 6px;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+        .card-desc {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 0.875rem;
+            flex: 1;
+        }
+        .card-link {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .card-link:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
-    <main>
-        <h1>Ken-JN</h1>
-        <p>Tautan profil &amp; karya game.</p>
+    <div class="container">
+        <header>
+            <div>
+                <a class="back" href="index.html">&larr; Back to plain list</a>
+                <h1>My Projects</h1>
+                <p class="subtitle">Games &amp; interactive projects by Ken-JN (Knzz17).</p>
+            </div>
+            <nav class="nav-links">
+                <a href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a>
+                <a href="https://github.com/Ken-JN" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </nav>
+        </header>
 
-        <ul class="links">
-            <li>
-                <a href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">
-                    <span>itch.io</span>
-                    <span class="handle">knzz17.itch.io &rarr;</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://github.com/Ken-JN" target="_blank" rel="noopener noreferrer">
-                    <span>GitHub</span>
-                    <span class="handle">github.com/Ken-JN &rarr;</span>
-                </a>
-            </li>
-        </ul>
+        <section class="projects">
+            <article class="card">
+                <img src="images/drop-and-hop.jpg" alt="Drop &amp; Hop">
+                <div class="card-body">
+                    <h2 class="card-title">Drop &amp; Hop</h2>
+                    <p class="card-desc">A Tetris-inspired puzzle-platformer where you stack falling blocks to climb toward the treasure chest.</p>
+                    <a class="card-link" href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">View on itch.io &rarr;</a>
+                </div>
+            </article>
 
-        <h2>Game di itch.io</h2>
-        <ul class="games">
-            <li>Drop &amp; Hop</li>
-            <li>Khayal Knight</li>
-            <li>PERIKRONE (bersama Rexd4dev)</li>
-            <li>Who's Callling? (bersama Rexd4dev)</li>
-            <li>LoopDown</li>
-        </ul>
+            <article class="card">
+                <img src="images/khayal-knight.jpg" alt="Khayal Knight">
+                <div class="card-body">
+                    <h2 class="card-title">Khayal Knight</h2>
+                    <p class="card-desc">An indie game project published on itch.io.</p>
+                    <a class="card-link" href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">View on itch.io &rarr;</a>
+                </div>
+            </article>
 
-        <a class="back" href="index.html">&larr; Kembali ke HTML polos</a>
-    </main>
+            <article class="card">
+                <img src="images/perikrone.jpg" alt="PERIKRONE">
+                <div class="card-body">
+                    <h2 class="card-title">PERIKRONE</h2>
+                    <p class="card-desc">A fast-paced 3D third-person action arena &amp; bullet-hell game built with Rexd4dev &amp; team for Arkavidia 11.0.</p>
+                    <a class="card-link" href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">View on itch.io &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/whos-calling.jpg" alt="Who's Callling?">
+                <div class="card-body">
+                    <h2 class="card-title">Who's Callling?</h2>
+                    <p class="card-desc">A collaborative indie game project created with Rexd4dev.</p>
+                    <a class="card-link" href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">View on itch.io &rarr;</a>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/loopdown.jpg" alt="LoopDown">
+                <div class="card-body">
+                    <h2 class="card-title">LoopDown</h2>
+                    <p class="card-desc">A 2D puzzle-platformer game submitted for GMTK Game Jam 2026.</p>
+                    <a class="card-link" href="https://knzz17.itch.io" target="_blank" rel="noopener noreferrer">View on itch.io &rarr;</a>
+                </div>
+            </article>
+        </section>
+    </div>
 </body>
 </html>
